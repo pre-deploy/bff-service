@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: BFF API
+  description: API specification for the BFF server
+  version: 1.0.0
+servers:
+  - url: https://example.com
+    description: Main server
+paths:
+  /form:
+    get:
+      summary: Retrieve form data
+      description: Returns form configuration or data by the specified name.
+      operationId: GetForm
+      parameters:
+        - name: name
+          in: query
+          description: Form name or identifier
+          required: true
+          schema:
+            type: string
+            example: registration
+      responses:
+        '200':
+          description: Successful response with form data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  formName:
+                    type: string
+                    example: registration
+                  fields:
+                    type: array
+                    items:
+                      type: object
+        '400':
+          description: Bad request (e.g., missing required parameter 'name')
+        '404':
+          description: Form not found

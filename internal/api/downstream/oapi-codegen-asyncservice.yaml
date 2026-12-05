@@ -1,0 +1,6 @@
+package: apiasyncservice
+output: asyncservice/oapi.gen.go
+generate:
+  models: true         # Генерировать структуры (DTO)
+  client: true
+  embedded-spec: true  # Вшить спецификацию в бинарник (полезно для валидации запросов в рантайме)
