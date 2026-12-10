@@ -31,7 +31,10 @@ func main() {
 		log.Fatalf("failed to parse config: %v", err)
 	}
 
-	app := config.NewApp(cfg.USERSERVICE)
+	app, err := config.NewApp(cfg.USERSERVICE)
+	if err != nil {
+		log.Fatalf("failed to init application config: %v", err)
+	}
 
 	httpctx := context.Background()
 	httpctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

@@ -22,7 +22,7 @@ type Client struct {
 
 func NewClient(cfg Config) (*Client, error) {
 	baseURL := cfg.URL
-	httpClient := httpclient.New(cfg.Timeout * time.Second)
+	httpClient := httpclient.New(cfg.Timeout)
 
 	api, err := apiuserservice.NewClientWithResponses(
 		baseURL,

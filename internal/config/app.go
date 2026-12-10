@@ -8,12 +8,12 @@ type App struct {
 	UserService *userserviceclient.Client
 }
 
-func NewApp(userservicecfg userserviceclient.Config) *App {
+func NewApp(userservicecfg userserviceclient.Config) (*App, error) {
 	userservice, err := userserviceclient.NewClient(userservicecfg)
 	if err != nil {
-
+		return nil, err
 	}
 	return &App{
 		UserService: userservice,
-	}
+	}, nil
 }
