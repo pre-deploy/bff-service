@@ -12,7 +12,7 @@ type Config struct {
 	USERSERVICE userserviceclient.Config `envPrefix:"USERSERVICE"`
 }
 
-func MustLoad() (Config, error) {
+func Load() (Config, error) {
 	var cfg Config
 	if err := env.Parse(&cfg); err != nil {
 		return cfg, err

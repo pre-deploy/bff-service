@@ -26,7 +26,7 @@ func main() {
 		Level: slog.LevelInfo,
 	}))
 
-	var cfg, err = config.MustLoad()
+	var cfg, err = config.Load()
 	if err != nil {
 		log.Fatalf("failed to parse config: %v", err)
 	}
